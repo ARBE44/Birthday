@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef,#ffecd2);
+    overflow:hidden;
+}
+.slide{
+    width:100vw;
+    height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+h1{color:#ff4d6d}
+button{
+    padding:12px 24px;
+    font-size:18px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:hover{background:#ff2e55}
+
+#pinSlide{display:flex}
+input{
+    padding:10px;
+    font-size:18px;
+    border-radius:6px;
+    border:2px solid #ff4d6d;
+}
+
+/* Gallery */
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.gallery img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    margin:10px;
+    border-radius:10px;
+}
+
+/* END HEART ANIMATION */
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:rotate(45deg);
+    animation:fall 6s linear infinite;
+}
+.heart::before,.heart::after{
+    content:'';
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+.heart::before{top:-10px}
+.heart::after{left:-10px}
+
+@keyframes fall{
+    0%{top:-10%;opacity:1}
+    100%{top:110%;opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PIN -->
+<div id="pinSlide" class="slide">
+    <h1>Masukkan PIN 💕</h1>
+    <input type="password" id="pinInput" maxlength="12">
+    <br><br>
+    <button onclick="checkPin()">Masuk</button>
+    <p id="errorMsg" style="color:red;display:none">PIN salah!</p>
+</div>
+
+<!-- ANIMASI KUE -->
+<div id="animationSlide" class="slide">
+    <h1>Happy Birthday Sayangku 💖 </h1>
+    <h1>Fauzia Dwi Anitasari🤍🤍</h1>
+    <canvas id="birthdayCanvas" width="400" height="300"></canvas>
+    <br>
+    <button onclick="nextSlide()">Lanjut ➜</button>
+</div>
+
+<!-- FOTO -->
+<div id="photoSlide" class="slide">
+    <h1>Moment Terindah kita 📸 </h1>
+    <div class="gallery">
+        <img src="img_241.jpg">
+        <img src="img_271.jpg">
+        <img src="img_281.jpg">
+        <img src="img_291.jpg">
+    </div>
+    <p style="width:80%">
+        Hari ini adalah hari spesialmu sayang 
+        Selamat ulang tahun sayang 💖 
+        Semoga kamu selalu sehat dan dikelilingi hal baik
+        Semoga apa yang kamu inginkan tercapai 
+        Terima Kasih juga sudah bertahan selama ini bersamaku 
+        walau aku sering buat kamu sedih.
+        Terima kasih sudah hadir dalam hidupku.  
+        Aku selalu sayang kamu Fauzia Dwi Anitasari 🤍🤍
+    </p>
+    <button onclick="showEnd()">Penutup 💌</button>
+</div>
+
+<!-- END -->
+<div id="endSlide" class="slide">
+    <h1>I Love You Forever 💖</h1>
+    <h1>Fauzia Dwi Anitasari🤍🤍</h1>
+    <p>Terima kasih sudah menjadi bahagiaku</p>
+</div>
+
+<script>
+const correctPin="20092024";
+
+function checkPin(){
+    if(pinInput.value===correctPin){
+        pinSlide.style.display="none";
+        animationSlide.style.display="flex";
+        startAnimation();
+    }else{
+        errorMsg.style.display="block";
+    }
+}
+
+/* ❗ ANIMASI KUE ASLI – TIDAK DIUBAH */
+function startAnimation(){
+    const c=document.getElementById("birthdayCanvas");
+    const ctx=c.getContext("2d");
+
+    ctx.fillStyle='#8B4513';
+    ctx.fillRect(100,250,200,50);
+
+    ctx.fillStyle='#FFB6C1';
+    ctx.fillRect(120,200,160,50);
+
+    ctx.fillStyle='#FFD700';
+    ctx.fillRect(140,180,120,20);
+
+    for(let i=0;i<3;i++){
+        let x=160+i*40;
+        ctx.fillStyle='#FFFF00';
+        ctx.fillRect(x,150,10,50);
+
+        ctx.fillStyle='#FFA500';
+        ctx.beginPath();
+        ctx.arc(x+5,140,5,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    setInterval(()=>{
+        ctx.clearRect(155,135,90,20);
+        for(let i=0;i<3;i++){
+            let x=160+i*40;
+            ctx.beginPath();
+            ctx.arc(x+5,140,5,0,Math.PI*2);
+            ctx.fill();
+        }
+    },500);
+}
+
+function nextSlide(){
+    animationSlide.style.display="none";
+    photoSlide.style.display="flex";
+}
+
+/* SLIDE PENUTUP – FIX KOSONG */
+function showEnd(){
+    photoSlide.style.display="none";
+    endSlide.style.display="flex";
+    createHearts();
+}
+
+/* HEART ANIMATION */
+function createHearts(){
+    for(let i=0;i<25;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDelay=Math.random()*5+"s";
+        endSlide.appendChild(h);
+    }
+}
+</script>
+
+</body>
+</html>
